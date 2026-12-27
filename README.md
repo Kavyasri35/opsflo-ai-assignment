@@ -1,103 +1,55 @@
 
-# OpsFlo AI – Intelligent Maintenance System
+# OpsFlo AI Assignment
 
 ## Project Overview
 
-OpsFlo AI is an AI-powered industrial maintenance system developed using Python, Ollama, SQLite, and Pydantic.
+This project contains two AI-based tasks developed as part of the OpsFlo AI assignment.
 
-The project contains two main modules:
+The project uses Python, Ollama (Qwen2.5:3B), SQLite, and Pydantic to demonstrate AI-powered maintenance complaint classification and structured tool calling.
 
-1. Intelligent Maintenance Agent
-2. Structured Tool Calling and Function Execution
+## Tasks Implemented
 
-The system helps analyze equipment complaints, identify maintenance priorities, generate recommendations, check equipment status, create maintenance tickets, and verify spare parts availability.
+### Task 1: Intelligent Maintenance Agent
 
-## Technologies Used
+An AI-powered maintenance agent that analyzes equipment complaints and generates a structured maintenance report.
 
-- Python 3
+**Features:**
+- Accepts equipment complaints from users.
+- Classifies complaints into Mechanical, Electrical, Sensor, or Other.
+- Assigns priority levels: High, Medium, or Low.
+- Generates practical maintenance recommendations.
+- Uses Ollama with the Qwen2.5:3B model.
+- Stores complaint details in an SQLite database.
+
+**Technologies:**
+- Python
 - Ollama
-- Qwen 2.5 (3B)
+- Qwen2.5:3B
 - SQLite
-- Pydantic
 - JSON
 
-## Task 1: Intelligent Maintenance Agent
+### Task 5: Structured Tool Calling and Function Execution
 
-### Description
+An AI-based tool-calling application that identifies the appropriate function based on user requests and executes it.
 
-The Intelligent Maintenance Agent uses a locally running AI model to analyze equipment complaints.
+**Available Tools:**
+1. `get_equipment_status` – Checks equipment status.
+2. `create_maintenance_ticket` – Creates and stores maintenance tickets.
+3. `check_spare_parts` – Checks spare part availability.
 
-### Features
+**Features:**
+- Uses Ollama function/tool calling.
+- Validates input using Pydantic models.
+- Executes Python functions based on AI tool selection.
+- Stores maintenance tickets in SQLite.
+- Handles invalid inputs and validation errors.
 
-- AI-based complaint classification
-- Equipment category identification
-- Maintenance priority classification
-- AI-generated maintenance recommendations
-- SQLite database integration
-- Saving and retrieving maintenance complaints
-
-### Categories
-
-- Mechanical
-- Electrical
-- Sensor
-- Other
-
-### Priority Levels
-
-- High
-- Medium
-- Low
-
-### Execution
-
-```bash
-python main.py
-```
-
-Select option 1 to run the Intelligent Maintenance Agent.
-
-## Task 5: Structured Tool Calling and Function Execution
-
-### Description
-
-This module uses the Qwen 2.5 model to understand user requests, select the appropriate function, generate arguments, and execute the selected Python tool.
-
-### Available Tools
-
-**1. Get Equipment Status**
-
-Retrieves equipment information and current status.
-
-Sample equipment:
-
-- EQ101 – Motor
-- EQ102 – Temperature Sensor
-
-**2. Create Maintenance Ticket**
-
-Creates maintenance tickets and stores ticket information in SQLite.
-
-**3. Check Spare Parts**
-
-Checks spare parts availability based on the requested quantity.
-
-### Validation
-
-Pydantic is used to validate input data, including:
-
-- Required fields
-- Minimum string length
-- Valid priority values
-- Positive spare part quantities
-
-### Execution
-
-```bash
-python main.py
-```
-
-Select option 2 to run the AI Tool Calling System.
+**Technologies:**
+- Python
+- Ollama
+- Qwen2.5:3B
+- Pydantic
+- SQLite
 
 ## Project Structure
 
@@ -106,34 +58,36 @@ opsflo-ai-assignment/
 │
 ├── task1_maintenance_agent/
 │   ├── main.py
-│   ├── view_db.py
-│   └── maintenance.db
+│   └── view_db.py
 │
 ├── task5_tool_calling/
 │   ├── main.py
 │   ├── ai_tools.py
 │   ├── tools.py
-│   ├── models.py
-│   └── maintenance_tickets.db
-│
-├── shared/
+│   └── models.py
 │
 ├── main.py
+├── test_ai.py
 ├── requirements.txt
 ├── README.md
-├── .env
 └── .gitignore
 ```
 
-## Setup Instructions
+## Prerequisites
+
+- Python 3.9 or above
+- Ollama installed
+- Qwen2.5:3B model downloaded
+
+## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/Kavyasri35/opsflo-ai-assignment.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Folder
 
 ```bash
 cd opsflo-ai-assignment
@@ -145,7 +99,7 @@ cd opsflo-ai-assignment
 python -m venv venv
 ```
 
-### 4. Activate Virtual Environment
+### 4. Activate the Virtual Environment
 
 Windows PowerShell:
 
@@ -159,51 +113,53 @@ Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 6. Install and Start Ollama
-
-Install Ollama and download the model:
+### 6. Download the Ollama Model
 
 ```bash
 ollama pull qwen2.5:3b
 ```
 
-Ensure Ollama is running before starting the application.
+Make sure the Ollama application/service is running before executing the project.
 
-### 7. Run the Application
+## Running the Project
+
+Run the main application from the project root:
 
 ```bash
 python main.py
 ```
 
-Choose option 1 or 2 from the main menu.
+Follow the menu instructions to select and execute the required task.
 
 ## Testing
 
 The following scenarios were tested:
 
 ### Task 1
-
-- Motor vibration and unusual noise – Mechanical, High
-- Incorrect temperature sensor readings – Sensor, Medium
-- Damaged wire and unstable power supply – Electrical, High
+- Mechanical complaint classification.
+- Electrical complaint classification.
+- Sensor complaint classification.
+- Priority assignment and maintenance recommendations.
+- Complaint storage in SQLite.
 
 ### Task 5
-
-- Equipment status retrieval
-- Maintenance ticket creation
-- Spare parts availability
-- Insufficient spare parts stock
-- Invalid equipment ID handling
-- Pydantic input validation
+- Equipment status checking.
+- Maintenance ticket creation.
+- Spare part availability checking.
+- Valid and invalid equipment IDs.
+- Input validation using Pydantic.
 
 ## Database
 
-SQLite is used to store:
+SQLite databases are created locally when the applications execute.
 
-- Equipment complaints
-- Maintenance recommendations
-- Maintenance tickets
+- Task 1: `maintenance.db`
+- Task 5: `maintenance_tickets.db`
 
 ## Conclusion
 
-OpsFlo AI demonstrates local LLM integration, AI-based classification, structured function calling, Python tool execution, data validation, and SQLite database operations.
+This project demonstrates AI-powered maintenance complaint classification, structured tool calling, Python function execution, input validation, and SQLite database integration using a locally running Large Language Model.
+
+## GitHub Repository
+
+https://github.com/Kavyasri35/opsflo-ai-assignment
